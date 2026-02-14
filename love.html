@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 10;
+            position: relative;
+            max-width: 450px;
+        }
+
+        h1 { color: #ff4d4d; }
+        p { font-size: 22px; color: #555; line-height: 1.6; }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.1); }
+
+        .heart {
+            position: fixed;
+            top: -20px;
+            font-size: 24px;
+            color: #ff4d4d;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="ui-container">
+        <h1>Happy Valentine's Day! ❤️</h1>
+        <p>I am so lucky to have you, Dilshan.<br>Love you always!</p>
+        <button onclick="nextQuestion()">Next ❤️</button>
+    </div>
+
+    <script>
+        function nextQuestion() {
+            document.getElementById('ui-container').innerHTML = `
+                <h1>Wait, one more thing...</h1>
+                <p>Will you be my forever Valentine, Dilshan? 🌹</p>
+                <button onclick="finalScreen()">Yes, Forever!</button>
+            `;
+        }
+
+        function finalScreen() {
+            document.getElementById('ui-container').innerHTML = `
+                <h1>Yay! Best day ever! ❤️</h1>
+                <p>You made me the happiest person in the world!</p>
+            `;
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
